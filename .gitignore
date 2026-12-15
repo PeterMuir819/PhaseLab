@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+._*
+
+# JetBrains
+.idea/
+
+# Log files
+*.log
+
+# Dependencies
+node_modules/
+
+# Local environment variables
+.env
