@@ -1,0 +1,117 @@
+:root {
+  color-scheme:dark;
+  --base:#101419; --panel:#181e25; --edge:#303942; --sub:#a2afbf;
+  --accent:#77e6ca; --dry:#67b8ff; --wet:#ffab6b; --diff:#c697ff;
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--base); color:#eff4f8;
+}
+* {box-sizing:border-box}
+body,h1,h2,p {margin:0}
+button,input,select {font:inherit;color:inherit}
+button,select {background:#242c35;border:1px solid #37424d;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:550}
+button:hover,select:hover {border-color:#8499ae}
+button:disabled {opacity:.45;cursor:default}
+:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed=true] {background:#203b39;color:var(--accent);border-color:#3c716b}
+button.primary {background:var(--accent);color:#092720;border-color:transparent}
+button.quiet {background:transparent;color:var(--sub);border-color:transparent;padding:4px 6px}
+button.quiet:hover {color:white;background:#2b333e}
+input[type=range] {min-width:0;width:100%;margin:0;accent-color:var(--accent);cursor:pointer;height:18px}
+input[type=number],input[type=text] {background:#10161d;border:1px solid var(--edge);padding:7px;border-radius:6px;min-width:0}
+input[type=number] {width:80px;font:14px monospace;text-align:right}
+input[type=text] {width:100%;font:16px monospace}
+small,summary,p {color:var(--sub)}
+small {font-size:12px}
+summary {cursor:pointer}
+.mono,output {font:13px ui-monospace,monospace}
+.row,header,.brand,.group,.legend {display:flex;align-items:center;gap:10px}
+.row,header {justify-content:space-between}
+header {padding:15px 24px;border-bottom:1px solid var(--edge);background:#161b22}
+h1 {font-size:22px;letter-spacing:-.8px}
+h2 {font-size:16px;letter-spacing:-.25px}
+.brand canvas {width:38px;height:32px}
+.brand small {font:12px monospace}
+#play {min-width:108px}
+#play.live {background:#ffb6a6}
+#status {font-size:13px;color:var(--sub)}
+#status.warn,.error {color:#ffae99}
+#master {width:100px}
+main {display:grid;grid-template-columns:clamp(318px,28vw,395px) minmax(0,1fr);height:calc(100dvh - 69px);min-height:625px}
+aside {background:var(--panel);border-right:1px solid var(--edge);padding:20px;overflow:auto}
+#chain {display:grid;gap:14px;margin:20px 0}
+.card,.composer {background:#1e252e;border:1px solid #343f4c;border-radius:12px;padding:15px;display:grid;gap:12px}
+.card.off {border-style:dashed}
+.card.off .expr {opacity:.55}
+.card .row {gap:4px}
+.toggle {font-size:12px;padding:4px 7px}
+.expr {display:flex;align-items:center;gap:7px}
+.expr span {font:italic 19px Georgia,serif;white-space:nowrap;color:var(--wet)}
+.param {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.param b {font:italic 18px Georgia;color:var(--wet)}
+.param input[type=range] {accent-color:var(--wet)}
+.error:empty {display:none}
+.error {font-size:13px}
+.composer {background:transparent;border-style:dashed}
+.composer button {width:100%}
+details {margin:16px 0;font-size:13px;line-height:1.6}
+details p {margin:10px 0}
+code {color:var(--accent);overflow-wrap:anywhere}
+article {display:grid;grid-template-rows:auto minmax(280px,1fr) auto auto;min-width:0}
+.tools,.under {padding:16px 22px;flex-wrap:wrap}
+.tools .group {gap:6px}
+.tools button {padding:7px 11px}
+#plot {position:relative;min-height:0;overflow:hidden}
+canvas {display:block;contain:size;width:100%;height:100%}
+#graph {position:absolute;inset:0;cursor:crosshair;touch-action:none}
+#graph:active {cursor:grabbing}
+#tip {position:absolute;pointer-events:none;background:#222b35f5;border:1px solid #405063;border-radius:7px;padding:8px 11px;font:12px/1.6 monospace;white-space:pre}
+.legend {gap:6px;flex-wrap:wrap}
+.legend button {font-size:13px;color:var(--sub);background:transparent;padding:5px 9px}
+.legend button[aria-pressed=true] {color:var(--ink);border-color:var(--ink);background:transparent}
+#vertical {width:85px}
+.generator {background:var(--panel);border-top:1px solid var(--edge);padding:19px 23px}
+.gen-controls {display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px;align-items:center;margin-top:16px}
+.waveforms {display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.waveforms button {padding:7px 2px;font-size:12px;min-width:0}
+.waveforms canvas {height:25px;width:40px;margin:0 auto 5px}
+.field {display:grid;gap:12px;min-width:0}
+dialog {width:min(540px,94vw);background:#191f28f5;color:inherit;border:1px solid #425061;border-radius:16px;padding:24px}
+dialog::backdrop {background:#05090eaa;backdrop-filter:blur(7px)}
+#choices {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#choices button {display:grid;gap:8px;text-align:left;font-size:16px}
+#choices canvas {height:58px}
+#choices small {font:12px monospace}
+@media(max-width:1080px){
+  .gen-controls {grid-template-columns:1fr 1fr;gap:14px}
+  .waveforms {grid-column:1/-1}
+  .tools,.under {padding:12px}
+  header {padding:15px 12px}
+  main {min-height:730px}
+}
+@media(max-width:830px){
+  header {flex-wrap:wrap;gap:12px}
+  header .group {flex-wrap:wrap}
+  #status {order:3}
+  main {display:flex;flex-direction:column;height:auto}
+  article {order:-1;grid-template-rows:auto 40vh auto auto}
+  aside {overflow:visible}
+  .tools,.under {gap:10px}
+  .generator {padding:14px}
+  .field .row {flex-wrap:wrap}
+  .tools button {padding:6px 8px}
+  .row {flex-wrap:wrap}
+}
+
+.param {grid-template-columns:auto minmax(36px,1fr) 65px auto;gap:7px}
+.param input[type=number] {width:65px;padding:5px}
+.param button {font:600 12px system-ui;padding:5px 7px}
+.mod {background:#131d24;border:1px solid #375450;border-radius:9px;padding:11px;display:grid;gap:10px}
+.mod canvas {height:110px;background:#0d171e;border-radius:6px}
+.mod .scope {display:grid;gap:5px;min-width:0}
+.mod .scale {display:flex;justify-content:space-between;color:#a3b7c5;font:11px monospace}
+.mod select {padding:4px;font-size:13px}
+.mod output {color:var(--accent)}
+.mod label {display:grid;grid-template-columns:40px 1fr 72px;gap:6px;align-items:center;font-size:12px}
+.mod output {text-align:right;font-size:12px}
+.mod .law {font:italic 15px Georgia;color:#cddee8;overflow-wrap:anywhere}
+.mod .row {flex-wrap:wrap}

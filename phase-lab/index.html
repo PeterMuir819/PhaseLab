@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase Lab · Function studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><canvas id="logo"></canvas><h1>Phase Lab</h1><small>v0.5</small></div>
+  <div class="group">
+    <span id="status" role="status">Muted</span>
+    <label for="master">Master</label>
+    <input id="master" autocomplete="off" type="range" min="-60" max="-18" value="-36">
+    <output id="level" for="master">−36 dB</output>
+    <button class="primary" id="play">▶ Play</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="row"><h2>Functions</h2><button id="add">＋ Add effect</button></div>
+    <div id="chain"></div>
+    <form class="composer" id="composer">
+      <label for="custom">New function</label>
+      <div class="expr"><span>y =</span><input type="text" id="custom" placeholder="sin(b * x)" maxlength="140" spellcheck="false" autocomplete="off"></div>
+      <div id="problem" class="error" role="alert"></div>
+      <button>＋ Add function</button>
+    </form>
+    <details>
+      <summary>Functions and modulation</summary>
+      <p>Click LFO beside any slider to vary it with a low-frequency oscillator. The slider sets the center. Depth sets the excursion above and below it. Rate is cycles per second. The miniature graph shows two seconds of movement relative to the slider center. The vertical scale is fixed at ±10. The dot follows the current value. Freeze pauses the marker while playback continues. Click LFO again to return to the center.</p>
+      <p>Try <code>tanh(a*x)sin(b)</code>. Modulate b to change amplitude. When sin(b) goes negative the wave flips. Each row has independent controls.</p>
+      <p>Each row receives the previous row’s output as <code>x</code>. The first row receives the generator. Edit any formula directly. Press Enter to apply immediately or Escape to undo an incomplete edit.</p>
+      <p>Try <code>tanh(ax + bx^3)</code> or <code>sin(3x)</code>. Single letters other than x and e create local sliders. Type a number next to a slider for a wider range (±100).</p>
+      <p>Use + − * / ^, parentheses, pi, π, e, sin, cos, tan, tanh, abs, sqrt, exp, log, floor, ceil, round, sign, min and max. Angles use radians. Example: <code>max(-a,min(a,x))</code>.</p>
+      <p>Time shows the raw input and processed waves. Transfer plots the whole chain against input amplitude. Δ is output minus input. Freeze holds the graph and its modulation snapshot while audio continues. The plotted carrier moves in slow motion. The modulation runs in real time.</p>
+      <p>Audio uses one repeating cycle with its mean removed and excess peaks reduced. The plot shows the math before these changes. Space toggles playback outside the controls.</p>
+    </details>
+  </aside>
+  <article>
+    <div class="row tools">
+      <div class="group"><button id="time" aria-pressed="true">Waveform</button><button id="transfer" aria-pressed="false">Transfer</button></div>
+      <div class="group"><button id="freeze" aria-pressed="false">Ⅱ Freeze</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">＋</button><button id="fit">Fit</button></div>
+    </div>
+    <div id="plot"><canvas id="graph" aria-label="Signal plot. Drag to pan, scroll to zoom."></canvas><div id="tip" hidden></div></div>
+    <div class="row under">
+      <div class="legend">
+        <button style="--ink:var(--dry)" id="dry" aria-pressed="true">● Input</button>
+        <button style="--ink:var(--wet)" id="wet" aria-pressed="true">● Output</button>
+        <button style="--ink:var(--diff)" id="diff" aria-pressed="false">Δ Difference</button>
+      </div>
+      <label class="group">Y zoom <input type="range" id="vertical" min="-20" max="5" step=".05" value="0"></label>
+    </div>
+    <div class="generator">
+      <div class="row"><h2>Signal generator</h2><small id="peak" class="mono"></small></div>
+      <div class="gen-controls">
+        <div class="waveforms" id="waves"></div>
+        <div class="field">
+          <div class="row"><label for="hz">Frequency</label><div><input type="number" id="hz" min="30" max="2000" value="440"> Hz</div></div>
+          <input id="pitch" type="range" min="30" max="2000" value="440" aria-label="Frequency in Hz">
+        </div>
+        <div class="field">
+          <div class="row"><label for="amp">Amplitude</label><output id="amplitude">0.80</output></div>
+          <input id="amp" type="range" min="0" max="1" value=".8" step=".01">
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+<dialog id="picker">
+  <div class="row"><h2>Add an effect</h2><button id="close" aria-label="Close">×</button></div>
+  <p>Each effect adds an editable function.</p>
+  <div id="choices"></div>
+</dialog>
+<script src="js/effects.js"></script>
+<script src="js/expressions.js"></script>
+<script src="js/modulation.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
